@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4f0">
+    <title>Qwen Local Chat</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Qwen Local home">
+          <span class="brand-mark">q</span>
+          <span>qwen<span class="brand-light">local</span></span>
+        </a>
+        <button class="new-chat" id="new-chat" type="button">
+          <span aria-hidden="true">＋</span> New conversation
+        </button>
+        <div class="sidebar-note">
+          <span class="note-icon" aria-hidden="true">✳</span>
+          <p>Your private AI workspace.<br><strong>Runs on this device.</strong></p>
+        </div>
+        <div class="sidebar-footer">
+          <div class="model-avatar">Q</div>
+          <div class="model-label">
+            <strong>Qwen3</strong>
+            <span>0.6B · Local model</span>
+          </div>
+          <span class="connection-dot" id="sidebar-dot" aria-label="Model status"></span>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-mark">q</span> qwenlocal</div>
+          <div class="model-pill"><span class="pill-dot"></span> Qwen3-0.6B <span class="pill-divider">·</span> <span id="device-label">Checking model…</span></div>
+          <button class="icon-button" id="clear-chat" type="button" aria-label="Clear conversation" title="Clear conversation">⌫</button>
+        </header>
+
+        <section class="conversation" id="conversation" aria-live="polite">
+          <div class="welcome" id="welcome">
+            <div class="welcome-mark">✳</div>
+            <p class="eyebrow">YOUR LOCAL AI ASSISTANT</p>
+            <h1>A little intelligence,<br><em>right at home.</em></h1>
+            <p class="welcome-copy">Ask a question, explore an idea, or get help with something you're working on. Your messages stay on this device.</p>
+            <div class="suggestions">
+              <button class="suggestion" type="button" data-prompt="Explain a tricky idea in simple terms">Explain a tricky idea <span>↗</span></button>
+              <button class="suggestion" type="button" data-prompt="Help me brainstorm a creative project">Brainstorm together <span>↗</span></button>
+              <button class="suggestion" type="button" data-prompt="Write a short, thoughtful story about a quiet morning">Write something <span>↗</span></button>
+            </div>
+          </div>
+          <div class="messages" id="messages"></div>
+        </section>
+
+        <div class="composer-wrap">
+          <div class="composer" id="composer">
+            <textarea id="prompt" rows="1" maxlength="4000" placeholder="Message Qwen…" aria-label="Message Qwen"></textarea>
+            <div class="composer-bottom">
+              <span class="privacy-hint"><span aria-hidden="true">◉</span> Private · runs locally</span>
+              <button class="send-button" id="send" type="button" aria-label="Send message" disabled>
+                <span>Send</span><span aria-hidden="true">↑</span>
+              </button>
+            </div>
+          </div>
+          <p class="disclaimer">Qwen can make mistakes. Check important information.</p>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
